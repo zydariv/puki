@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>Foto Upload</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f9f9f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+        h1 {
+            font-size: 1.4rem;
+            margin-bottom: 1.2rem;
+        }
+        input[type="file"] {
+            margin: 1rem 0;
+            width: 100%;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            font-size: 1rem;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .info {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📷 Foto hochladen</h1>
+    <form method="POST" action="{{ url_for('upload') }}" enctype="multipart/form-data">
+        <input type="file" name="photo" accept="image/*" capture="camera" required>
+        <input type="hidden" name="gps" id="gps">
+        <button type="submit">Hochladen</button>
+    </form>
+    <p class="info">Standort wird automatisch erfasst.</p>
+</div>
+
+<script>
+navigator.geolocation.getCurrentPosition(function(pos) {
+    document.getElementById('gps').value = pos.coords.latitude + "," + pos.coords.longitude;
+});
+// Selbe GPS koordinaten nicht zulassen!
+</script>
+</body>
+</html>
